@@ -1,0 +1,77 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+' Color definitions
+skinparam component {
+  BackgroundColor<<Frontend>> LightBlue
+  BackgroundColor<<AI>> LightYellow
+  BackgroundColor<<orchestration>> LightGreen
+  BackgroundColor<<infra>> LightGray
+}
+
+' Actors
+actor "SMB User (Browser)" as User
+actor "User Email Inbox" as Email
+
+' Frontend
+component "React.js" as FE <<Frontend>>
+
+' Orchestration Layer
+package "Orchestration Layer" {
+  component "Conversation Manager" as CM <<orchestration>>
+  component "Idea Refinement Engine" as IRE <<orchestration>>
+  component "Planning Engine\n(plan.md generator)" as PE <<orchestration>>
+  component "GitHub Integration Service" as GHIS <<orchestration>>
+  component "Issue Orchestrator" as IO <<orchestration>>
+  component "Email Generator" as EG <<orchestration>>
+}
+
+' LLMs
+component "Groq LLM\n(Fast Ideation)" as GROQ <<AI>>
+component "Claude Sonnet 3.5\n(Agent / Implementer)" as CLAUDE <<AI>>
+
+' GitHub Ecosystem
+package "GitHub" {
+  component "Template Repositories" as TEMPLATES <<infra>>
+  component "Target Repository" as REPO <<infra>>
+  component "GitHub Actions / CI" as CI <<infra>>
+}
+
+component "GitHub Pages" as PAGES <<infra>>
+
+' User interaction
+User --> FE
+FE --> CM
+
+' Ideation phase
+CM --> IRE
+IRE --> GROQ
+GROQ --> IRE
+IRE --> CM
+
+' Planning
+CM --> PE
+PE --> GHIS
+
+' Template selection & repo creation
+GHIS --> TEMPLATES
+GHIS --> REPO
+
+' Issue creation & implementation
+GHIS --> IO
+IO --> CLAUDE
+CLAUDE --> REPO : "Create Issues\nImplement Code\nOpen PRs"
+
+' CI/CD validation
+REPO --> CI
+CI --> REPO : "Validation Status"
+
+' Deployment
+REPO --> PAGES
+PAGES --> GHIS : "Deployment URL"
+
+' Email delivery
+GHIS --> EG
+EG --> Email
+@enduml

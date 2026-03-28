@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raw Idea to Mockup-Ready Brief - Hackathon Pitch</title>
+  <style>
+    :root {
+      --bg-1: #eef4fb;
+      --bg-2: #dde8f5;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-edge: rgba(148, 163, 184, 0.22);
+      --card-highlight: rgba(255, 255, 255, 0.72);
+      --ink: #142033;
+      --muted: #526277;
+      --accent: #1459d9;
+      --accent-2: #0da37a;
+      --accent-3: #ffb84d;
+      --warning: #b45309;
+      --shadow: 0 22px 60px rgba(15, 23, 42, 0.14);
+      --grid-line: rgba(20, 32, 51, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Aptos", "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 700px at 0% 0%, rgba(20, 89, 217, 0.18) 0%, transparent 62%),
+        radial-gradient(1000px 560px at 100% 100%, rgba(13, 163, 122, 0.18) 0%, transparent 58%),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.45) 0%, transparent 30%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.32), transparent 72%);
+    }
+
+    body::after {
+      background:
+        radial-gradient(140px 140px at 12% 14%, rgba(255, 184, 77, 0.16), transparent 72%),
+        radial-gradient(190px 190px at 84% 18%, rgba(20, 89, 217, 0.1), transparent 76%),
+        radial-gradient(220px 220px at 78% 84%, rgba(13, 163, 122, 0.1), transparent 74%);
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 5vh 6vw;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 240ms ease, transform 240ms ease;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      width: min(1180px, 92vw);
+      height: min(680px, 84vh);
+      background:
+        linear-gradient(180deg, var(--card-highlight), rgba(255, 255, 255, 0.94)),
+        var(--card);
+      border: 1px solid var(--card-edge);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 20px;
+      padding: 28px 34px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(20, 89, 217, 0.08), transparent 34%),
+        linear-gradient(315deg, rgba(13, 163, 122, 0.08), transparent 28%);
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .slide-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      font-size: 30px;
+      background: linear-gradient(135deg, rgba(20, 89, 217, 0.14), rgba(13, 163, 122, 0.12));
+      border: 1px solid rgba(20, 89, 217, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Aptos Display", "Segoe UI Semibold", "Segoe UI", sans-serif;
+      font-size: clamp(28px, 3.1vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      text-align: left;
+    }
+
+    .time {
+      font-size: 15px;
+      color: #204166;
+      white-space: nowrap;
+      background: rgba(20, 89, 217, 0.08);
+      border: 1px solid rgba(20, 89, 217, 0.12);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+    }
+
+    .content {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+      font-size: clamp(30px, 2.05vw, 31px);
+      line-height: 1.35;
+      color: #1e293b;
+      position: relative;
+      z-index: 1;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.2em;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul li {
+      padding-bottom: 1em;
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      background: linear-gradient(90deg, rgba(20, 89, 217, 0.14), rgba(13, 163, 122, 0.12));
+      padding: 7px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      border: 1px solid rgba(20, 89, 217, 0.1);
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: clamp(27px, 1.45vw, 22px);
+      line-height: 1.45;
+      max-width: 90%;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 248, 252, 0.96));
+      border: 1px solid #dbe5f0;
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 27px;
+      color: #0f172a;
+    }
+
+    .panel p,
+    .panel li {
+      font-size: 16px;
+      line-height: 1.45;
+      margin: 0;
+      color: #1e293b;
+    }
+
+    .uml-diagram {
+      border: 1px solid #dbe3f0;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fbfdff, #eef5ff);
+      padding: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .uml-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .uml-col {
+      display: grid;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .uml-box {
+      min-height: 92px;
+      min-width: 160px;
+      border: 1px solid #cdd8ea;
+      border-radius: 16px;
+      padding: 10px;
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      display: grid;
+      align-content: start;
+      gap: 4px;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .uml-box-2 {
+      min-height: 186px;
+      border: 1px solid #cdd8ea;
+      border-radius: 16px;
+      padding: 10px;
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      display: grid;
+      align-content: start;
+      gap: 4px;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .uml-type {
+      font-size: 11px;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    .uml-name {
+      font-size: 14px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .uml-detail {
+      font-size: 12px;
+      line-height: 1.3;
+      color: #334155;
+    }
+
+    .uml-arrow {
+      min-height: 92px;
+      min-width: 100px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 22px;
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    .arch-notes {
+      margin: 12px 0 0;
+      padding-left: 1.2em;
+      display: grid;
+      gap: 6px;
+    }
+
+    .arch-notes li {
+      font-size: 17px;
+      line-height: 1.35;
+      color: #1e293b;
+      padding-bottom: 0;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid #dde5f0;
+      padding-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kbd {
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      padding: 1px 6px;
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    .progress {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: rgba(15, 23, 42, 0.12);
+    }
+
+    .progress>div {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 200ms ease;
+    }
+
+    .notes {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: min(460px, 44vw);
+      max-height: 44vh;
+      overflow: auto;
+      background: rgba(15, 23, 42, 0.95);
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: none;
+      font-size: 14px;
+      line-height: 1.45;
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+    }
+
+    .notes.active {
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: #0b456f;
+      background: linear-gradient(90deg, #d9f3ff, #d7f7ee);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+      border: 1px solid rgba(20, 89, 217, 0.1);
+    }
+
+    .warning {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .cover-slide {
+      background-size: 60% auto;
+      background-position: center;
+      background-repeat: no-repeat;
+
+    }
+
+    .cover-slide::before {
+      content: "";
+      position: absolute;
+      inset: 6vh 6vw;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: var(--shadow);
+
+    }
+
+    .cover-slide::after {
+      content: "Idea intake\Ato execution";
+      white-space: pre;
+      position: absolute;
+      left: 10vw;
+      bottom: 12vh;
+      font-family: "Aptos Display", "Segoe UI Semibold", sans-serif;
+      font-size: clamp(36px, 4vw, 58px);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      color: rgba(20, 32, 51, 0.84);
+      text-shadow: 0 8px 24px rgba(255, 255, 255, 0.4);
+    }
+
+    .deck-title {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      margin: 0;
+      z-index: 2;
+      font-family: "Aptos Display", "Segoe UI Semibold", sans-serif;
+      font-size: clamp(22px, 2vw, 30px);
+      letter-spacing: -0.04em;
+      color: #153258;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(20, 89, 217, 0.12);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 860px) {
+      .card {
+        width: 95vw;
+        height: 88vh;
+        padding: 20px;
+      }
+
+      .title-group {
+        align-items: flex-start;
+      }
+
+      .slide-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+      }
+
+      .cover-slide::after {
+        left: 9vw;
+        bottom: 16vh;
+      }
+
+      .deck-title {
+        top: 14px;
+        left: 14px;
+        right: 14px;
+        width: fit-content;
+        max-width: calc(100vw - 28px);
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .notes {
+        width: calc(100vw - 20px);
+        right: 10px;
+        bottom: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1 class="deck-title">Buildable</h1>
+  <main class="deck" id="deck">
+
+    <section class="slide active cover-slide" style="background-image: url('cover.jpg');"></section>
+
+    <section class="slide" data-time="0:45"
+      data-notes="Introduce your team and product. Keep it warm and confident. Say: 'We are Team Gamma, and this is Buildable.'">
+      <article class="card">
+        <header class="title-row">
+          <div class="title-group">
+            <div class="slide-icon" aria-hidden="true">&#128101;</div>
+            <h1>Meet Team Gamma</h1>
+          </div>
+          <div class="time">0:30</div>
+        </header>
+        <div class="content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;">
+          <div style="display: grid; gap: 16px; align-content: center;">
+            <span class="label">Our Product</span>
+            <div style="font-size: clamp(44px, 5vw, 68px); font-weight: 800; letter-spacing: -0.05em; color: var(--accent); line-height: 1; font-family: 'Aptos Display', 'Segoe UI Semibold', sans-serif;">Buildable</div>
+            <p class="subtle">Transforming raw ideas into<br>mockup-ready briefs — instantly.</p>
+            <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 8px; align-items: start;">
+              <div style="display: grid; gap: 6px; justify-items: center; text-align: center;">
+                <img src="Rahmatillo.jpg" alt="Rahmatillo" style="width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 6px 14px rgba(20, 89, 217, 0.18);" />
+                <div style="font-weight: 700; font-size: 11px; color: #0f172a;">Rahmatillo</div>
+                <span class="label" style="font-size: 9px; padding: 3px 6px; letter-spacing: 0.08em;">Team Lead</span>
+              </div>
+              <div style="display: grid; gap: 6px; justify-items: center; text-align: center;">
+                <img src="Abbos.jpg" alt="Abbos" style="width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent-2); box-shadow: 0 6px 14px rgba(13, 163, 122, 0.18);" />
+                <div style="font-weight: 700; font-size: 11px; color: #0f172a;">Abbos</div>
+                <span class="label" style="font-size: 9px; padding: 3px 6px; letter-spacing: 0.08em; background: linear-gradient(90deg, rgba(13,163,122,0.14), rgba(20,89,217,0.10)); color: var(--accent-2); border-color: rgba(13,163,122,0.15);">Backend</span>
+              </div>
+              <div style="display: grid; gap: 6px; justify-items: center; text-align: center;">
+                <img src="Alisher.jpg" alt="Alisher" style="width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent-3); box-shadow: 0 6px 14px rgba(255, 184, 77, 0.2);" />
+                <div style="font-weight: 700; font-size: 11px; color: #0f172a;">Alisher</div>
+                <span class="label" style="font-size: 9px; padding: 3px 6px; letter-spacing: 0.08em; background: linear-gradient(90deg, rgba(255,184,77,0.18), rgba(255,184,77,0.08)); color: var(--warning); border-color: rgba(255,184,77,0.2);">UI Designer</span>
+              </div>
+              <div style="display: grid; gap: 6px; justify-items: center; text-align: center;">
+                <img src="Robert.jpg" alt="Robert" style="width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 6px 14px rgba(20, 89, 217, 0.18);" />
+                <div style="font-weight: 700; font-size: 11px; color: #0f172a;">Robert</div>
+                <span class="label" style="font-size: 9px; padding: 3px 6px; letter-spacing: 0.08em;">Presentation</span>
+              </div>
+              <div style="display: grid; gap: 6px; justify-items: center; text-align: center;">
+                <img src="Muhammadamin.jpg" alt="Muhammadamin" style="width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent-2); box-shadow: 0 6px 14px rgba(13, 163, 122, 0.18);" />
+                <div style="font-weight: 700; font-size: 11px; color: #0f172a;">Muhammadamin</div>
+                <span class="label" style="font-size: 9px; padding: 3px 6px; letter-spacing: 0.08em; background: linear-gradient(90deg, rgba(13,163,122,0.14), rgba(20,89,217,0.10)); color: var(--accent-2); border-color: rgba(13,163,122,0.15);">Intern</span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
+            <img src="team.jpg" alt="Team Gamma" style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 18px; border: 1px solid #dbe5f0; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);" />
+          </div>
+        </div>
+        <footer class="footer">
+          <span>Slide 2 of 9</span>
+          <span>Team Gamma &middot; Buildable</span>
+        </footer>
+      </article>
+    </section>
+
+    <section class="slide" data-time="0:30"
+      data-notes="Open with urgency. Keep eye contact.">
+      <article class="card">
+        <header class="title-row">
+          <div class="title-group">
+            <div class="slide-icon" aria-hidden="true">&#128202;</div>
+            <h1>Where We Lose Time</h1>
+          </div>
+          <div class="time">0:30</div>
+        </header>
+        <div class="content">
+          <span class="label">Problem</span>
+          <ul>
+            <li>Ideas start as vague pain</li>
+            <li>Teams lose 2-3 days clarifying basics</li>
+            <li>Momentum dies before the first mockup</li>
+          </ul>
+          <p class="subtle">We cut the delay between <b>idea</b> and <b>action</b></p>
+        </div>
+        <footer class="footer">
+          <span>Slide 3 of 9</span>
+          <span>Raw Idea to Mockup-Ready Brief</span>
+        </footer>
+      </article>
+    </section>
+
+    <section class="slide" data-time="0:45"
+      data-notes="Frame it as a pipeline issue, not a minor inconvenience. Use one sentence about rework cost.">
+      <article class="card">
+        <header class="title-row">
+          <div class="title-group">
+            <div class="slide-icon" aria-hidden="true">&#128188;</div>
+            <h1>Business Impact</h1>
+          </div>
+          <div class="time">0:45</div>
+        </header>
+        <div class="content">
+          <span class="label">Impact</span>
+          <ul>
+            <li>Slow clarity delays everything</li>
+            <li>Faster clarity = faster validation, lower risk</li>
+          </ul>
+        </div>
+        <footer class="footer">
+          <span>Slide 4 of 9</span>
+          <span>Operational Throughput Starts at Discovery</span>
+        </footer>
+      </article>
+    </section>
+
+    <section class="slide" data-time="0:45"
+      data-notes="Say this line exactly: 'We are not selling model access. We are selling output discipline.'">
+      <article class="card">
+        <header class="title-row">
+          <div class="title-group">
+            <div class="slide-icon" aria-hidden="true">&#128161;</div>
+            <h1>Solution: From Idea to Brief in 60 Seconds</h1>
+          </div>
+          <div class="time">0:45</div>
+        </header>
+        <div class="content">
+          <span class="label">MVP Output</span>
+          <ul>
+            <li>User enters raw idea (could be anything!)</li>
+            <li>System returns a clarified idea statement</li>
+            <li>System asks targeted follow-up questions</li>
+            <li>System produces a mockup-ready output brief</li>
+          </ul>
+          <p class="subtle">Raw idea → Actionable brief in ~60 seconds</p>
+        </div>
+        <footer class="footer">
+          <span>Slide 5 of 9</span>
+          <span>Structured Workflow, Not a Chat Window</span>
+        </footer>
+      </article>
+    </section>
+
+
+
+    <section class="slide" data-time="0:45"
+      data-notes="Use this slide to describe UX.">
+
+      <img src="demo-page1.png" alt="Demo Page 1"
+        style="z-index: 9999; width: 100%; height: 100%; border: 1px solid #dbe3f0; border-radius: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); object-fit: contain; position: absolute; top: 0; left: 0" />
+
+    </section>
+
+    <section class="slide" data-time="0:45"
+      data-notes="Use this slide to explain GitHub.">
+
+      <img src="demo-page2.jpg" alt="Demo Page 2"
+        style="z-index: 9999; width: 100%; height: 100%; border: 1px solid #dbe3f0; border-radius: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); object-fit: contain; position: fixed; top: 0; left: 0" />
+
+    </section>
+
+
+    <section class="slide" data-time="6:00"
+      data-notes="Run the live demo. If latency or error appears, move to fallback video immediately and keep confidence.">
+      <article class="card">
+        <header class="title-row">
+          <div class="title-group">
+            <div class="slide-icon" aria-hidden="true">&#128666;</div>
+            <h1>Live Demo: Small Delivery Company</h1>
+          </div>
+          <div class="time">6:00</div>
+        </header>
+        <div class="content">
+          <span class="label">Flow</span>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Input</h3>
+              <p>I run a small delivery company and planning routes manually is inefficient. Drivers overlap, fuel cost
+                is high, and deliveries are often late.</p>
+            </div>
+            <div class="panel">
+              <h3>Expected Output</h3>
+              <ul>
+                <li>Clarified idea statement</li>
+                <li>Targeted follow-up questions</li>
+                <li>Mockup-ready brief</li>
+              </ul>
+            </div>
+          </div>
+                    <div style="display: flex; justify-content: flex-end;">
+            <img src="qr.jpg" alt="QR code" style="width: 280px; height: 280px; object-fit: contain; border: 1px solid #dbe3f0; border-radius: 12px; background: #ffffff; padding: 8px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);" />
+          </div>
+          <p class="subtle"><span class="badge">Live First</span><span class="badge">Fallback Ready</span></p>
+
+        </div>
+        <footer class="footer">
+          <span>Slide 8 of 9</span>
+          <span>Input -> Clarify -> Ask -> Brief</span>
+        </footer>
+      </article>
+    </section>
+
+    <section class="slide" data-time="0:30" data-notes="Deliver the ask directly and stop. Do not add extra detail.">
+      <article class="card">
+        <header class="title-row">
+          <div class="title-group">
+            <div class="slide-icon" aria-hidden="true">&#9989;</div>
+            <h1>Decision Required</h1>
+          </div>
+          <div class="time">0:30</div>
+        </header>
+        <div class="content">
+          <span class="label">Decision</span>
+          <ul>
+            <li>Select this to implement</li>
+            <li>Approve pilot</li>
+            <li>Assign owners this week</li>
+          </ul>
+          <p class="subtle">Thank you for watching!</p>
+          <h1>Questions?</h1>
+        </div>
+        <footer class="footer">
+          <span>Slide 9 of 9</span>
+          <span>Clear Ask, Immediate Next Step</span>
+        </footer>
+      </article>
+    </section>
+
+  </main>
+
+  <aside class="notes" id="notes"></aside>
+  <div class="progress" aria-hidden="true">
+    <div id="bar"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const notes = document.getElementById('notes');
+      const bar = document.getElementById('bar');
+      let idx = 0;
+      let notesOn = false;
+
+      function render() {
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === idx));
+        const n = slides[idx].dataset.notes || '';
+        const t = slides[idx].dataset.time || '';
+        notes.innerHTML = `<strong>Presenter Notes</strong><br><span style="opacity:.88">Time: ${t}</span><br><br>${n}`;
+        notes.classList.toggle('active', notesOn);
+        const pct = ((idx + 1) / slides.length) * 100;
+        bar.style.width = pct + '%';
+      }
+
+      function next() { idx = Math.min(idx + 1, slides.length - 1); render(); }
+      function prev() { idx = Math.max(idx - 1, 0); render(); }
+      function first() { idx = 0; render(); }
+      function last() { idx = slides.length - 1; render(); }
+
+      window.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+        if (['arrowright', 'pagedown', ' ', 'enter'].includes(key)) { e.preventDefault(); next(); return; }
+        if (['arrowleft', 'pageup', 'backspace'].includes(key)) { e.preventDefault(); prev(); return; }
+        if (key === 'home') { e.preventDefault(); first(); return; }
+        if (key === 'end') { e.preventDefault(); last(); return; }
+        if (key === 'n') { e.preventDefault(); notesOn = !notesOn; render(); return; }
+      });
+
+      window.addEventListener('click', next);
+      render();
+
+      const help = document.createElement('div');
+      help.style.position = 'fixed';
+      help.style.top = '10px';
+      help.style.right = '12px';
+      help.style.fontSize = '12px';
+      help.style.color = '#334155';
+      help.style.background = 'rgba(255,255,255,0.9)';
+      help.style.border = '1px solid #cbd5e1';
+      help.style.borderRadius = '8px';
+      help.style.padding = '6px 10px';
+      help.innerHTML = 'Next: <span class="kbd">Right/Space</span> Prev: <span class="kbd">Left</span> Notes: <span class="kbd">N</span>';
+      document.body.appendChild(help);
+    })();
+  </script>
+</body>
+
+</html>
